@@ -1,8 +1,8 @@
 SCRIPT_DIR=$(dirname "$0")
 cd $SCRIPT_DIR
-OUTPUT1=$($CXX -c $1 bug.cpp -fPIE -o bug.o; gcc bug.o -o a.out; ./a.out)
+OUTPUT1=$($COMPILER_DIR/clang++ -c $1 bug.cpp -fPIE -o bug.o; gcc bug.o -o a.out; ./a.out)
 RETURN1=$?
-OUTPUT2=$($CXX -c $2 bug.cpp -fPIE -o bug.o; gcc bug.o -o a.out; ./a.out)
+OUTPUT2=$($COMPILER_DIR/clang++ -c $2 bug.cpp -fPIE -o bug.o; gcc bug.o -o a.out; ./a.out)
 RETURN2=$?
 if [ "$OUTPUT1" != "$OUTPUT2" ] || [ "$RETURN1" != "$RETURN2" ]; then
   exit 1

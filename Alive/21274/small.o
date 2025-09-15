@@ -1,0 +1,9 @@
+; ModuleID = 'small.ll'
+source_filename = "small.ll"
+
+define i32 @foo(i32 %x) {
+entry:
+  %0 = icmp eq i32 %x, -2147483648
+  %sub = sext i1 %0 to i32
+  ret i32 %sub
+}

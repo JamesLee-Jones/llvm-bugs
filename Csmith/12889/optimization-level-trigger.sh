@@ -1,8 +1,8 @@
 SCRIPT_DIR=$(dirname "$0")
 cd $SCRIPT_DIR
-OUTPUT1=$($CC -c $1 small.c -fPIE -o small.o)
+OUTPUT1=$($COMPILER_DIR/clang -c $1 small.c -fPIE -o small.o)
 RETURN1=$?
-OUTPUT2=$($CC -c $2 small.c -fPIE -o small.o)
+OUTPUT2=$($COMPILER_DIR/clang -c $2 small.c -fPIE -o small.o)
 RETURN2=$?
 if [ "$OUTPUT1" != "$OUTPUT2" ] || [ "$RETURN1" != "$RETURN2" ]; then
   exit 1
